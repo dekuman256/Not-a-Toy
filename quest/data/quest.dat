@@ -1,0 +1,26 @@
+quest{
+  solarus_version = "2.0",
+  write_dir = "c33176d5-b4e3-4239-a25d-a2aaf6271abb",
+  title = "Not a Toy",
+  short_description = "",
+  long_description = [[
+]],
+  author = "Dekuman256",
+  quest_version = "",
+  initial_release_date = "",
+  release_date = "",
+  website = "",
+  normal_quest_size = "320x240",
+  min_quest_size = "320x240",
+  max_quest_size = "320x240",
+  license = "",
+  languages = {},
+  min_players = 1,
+  max_players = 1,
+  genres = {},
+  age = "all",
+  controls = 0,
+  dynamic_timestep = false,
+  subpixel_camera = false,
+}
+
