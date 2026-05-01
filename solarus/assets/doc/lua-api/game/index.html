@@ -1,0 +1,6646 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Official documentation for the Solarus game engine: Lua API, tutorials and more.">
+      
+      
+        <meta name="author" content="Solarus Labs">
+      
+      
+      
+        <link rel="prev" href="../movements/pixel-movement/">
+      
+      
+        <link rel="next" href="../equipment-items/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>Game - Solarus Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#game" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Solarus Documentation" class="md-header__button md-logo" aria-label="Solarus Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Solarus Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Game
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://gitlab.com/solarus-games/solarus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    solarus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorials/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Lua API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../files-specs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Files Specs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Solarus Documentation" class="md-nav__button md-logo" aria-label="Solarus Documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/logo.svg" alt="logo">
+
+    </a>
+    Solarus Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://gitlab.com/solarus-games/solarus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    solarus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Tutorials
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Tutorials
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Getting started
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Installation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/getting-started/creating-a-quest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Creating a Quest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/getting-started/map-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Map editor
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Manual
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Manual
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/import-resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Import resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/editing-an-existing-quest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Editing an existing quest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/teletransportation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Teletransportation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/building-quest-package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Building a Quest Package
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/translate-a-quest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Translate a Quest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/manual/choosing-a-license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Choosing a License
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/distribution/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Distribution
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            Distribution
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/distribution/nintendo-switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Nintendo Switch
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorials/migration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Migration
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-6-to-v2-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.6 to v2.0
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-5-to-v1-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.5 to v1.6
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-4-to-v1-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.4 to v1.5
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-3-to-v1-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.3 to v1.4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-2-to-v1-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.2 to v1.3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-1-to-v1-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.1 to v1.2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/migration/from-v1-0-to-v1-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    From v1.0 to v1.1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Lua API
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Lua API
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../general-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    General Features
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../audio/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Audio
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            Audio
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/music/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Music
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audio/sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sound
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Video
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shaders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shaders
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../controls/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Controls
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            Controls
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controls/inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Inputs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../controls/joypad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Joypad
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Files
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Menus
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../language-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Language Functions
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../timers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Timers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../drawable-objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Drawable Objects
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            Drawable Objects
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawable-objects/surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Surfaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawable-objects/text-surface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Text Surfaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawable-objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sprites
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../movements/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Movements
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_12">
+            <span class="md-nav__icon md-icon"></span>
+            Movements
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/straight-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Straight Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/random-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Random Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/target-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Target Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/path-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Path Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/random-path-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Random Path Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/path-finding-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Path Finding Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/circle-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Circle Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/jump-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Jump Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../movements/pixel-movement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pixel Movement
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Game
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Game
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saved-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      Saved Data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game Commands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accessing-the-game-like-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accessing the game like tables
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions-of-solgame" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functions of sol.game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions of sol.game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solgameexistsfile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.exists(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solgamedeletefile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.delete(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solgameloadfile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.load(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-the-type-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      Methods of the type game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods of the type game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gamesave" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:save()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_suspended" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_suspended()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_suspendedsuspended" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_suspended([suspended])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_paused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_pausedpaused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_paused([paused])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_pause_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_pause_allowed()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_pause_allowedpause_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_pause_allowed([pause_allowed])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_dialog_enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_dialog_enabled()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart_dialogdialog_id-info-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start_dialog(dialog_id, [info], [callback])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestop_dialogstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:stop_dialog([status])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_game_over_enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_game_over_enabled()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart_game_overhero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start_game_over([hero])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestop_game_overhero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:stop_game_over([hero])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_map()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_hero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_hero()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_valuesavegame_variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_value(savegame_variable)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_valuesavegame_variable-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_value(savegame_variable, value)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_values()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_starting_location" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_starting_location()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_starting_locationmap_id-destination_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_starting_location([map_id, [destination_name]])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_transition_style()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_transition_style()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_life" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_life()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_life" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_life()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_max_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_max_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_money" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_money()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_money" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_money()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_magic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_magic()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_magic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_magic()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamehas_abilityability_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:has_ability(ability_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_abilityability_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_ability(ability_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_abilityability_name-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_ability(ability_name, level)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_itemitem_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_item(item_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamehas_itemitem_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:has_item(item_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_item_assignedslot" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_item_assigned(slot)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_item_assignedslot-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_item_assigned(slot, item)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_effectcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_effect(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_keyboard_bindingcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_keyboard_binding(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_command_keyboard_bindingcommand-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_command_keyboard_binding(command, key)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_joypad_bindingcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_joypad_binding(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_command_joypad_bindingcommand-joypad_string" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_command_joypad_binding(command, joypad_string)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamecapture_command_bindingcommand-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:capture_command_binding(command, [callback])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_commands_direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_commands_direction()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamesimulate_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:simulate_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamesimulate_command_releasedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:simulate_command_released(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_controls()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_controlscontrols" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_controls(controls)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_legacy_controls_storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_legacy_controls_storage()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_legacy_controls_storagelegacy_controls_storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_legacy_controls_storage([legacy_controls_storage])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamecreate_cameraid-map_id-destination_id-transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:create_camera(id, map_id, [destination_id, [transition_style]])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_cameracamera-transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_camera(camera, [transition_style])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_cameras" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_cameras()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_maps()
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-of-the-type-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events of the type game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Events of the type game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gameon_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_finished" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_finished()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_update" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_update()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_drawdst_surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_draw(dst_surface)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_map_changedmap-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_map_changed(map, camera)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_world_changedprevious_world-new_world" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_world_changed(previous_world, new_world)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_paused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_unpaused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_unpaused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_dialog_starteddialog-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_dialog_started(dialog, [info])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_dialog_finisheddialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_dialog_finished(dialog)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_game_over_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_game_over_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_game_over_finished" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_game_over_finished()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_command_releasedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_command_released(command)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-as-an-input-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events as an Input Handler
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipment-items/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Equipment Items
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Map
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_16" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../map-entities/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Map Entities
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_16" id="__nav_3_16_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_16">
+            <span class="md-nav__icon md-icon"></span>
+            Map Entities
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/hero/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hero
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/tile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/dynamic-tile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dynamic Tile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/teletransporter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Teletransporter
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/destination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Destination
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/pickable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pickable Treasure
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/destructible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Destructible Object
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/carried-object/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Carried Object
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/chest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Chest
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/shop-treasure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shop Treasure
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/enemy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Enemy
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/npc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Non-Playing Character
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Block
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/jumper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Jumper
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Switch
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/sensor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sensor
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/separator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Separator
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/wall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Wall
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/crystal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Crystal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/crystal-block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Crystal Block
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/stream/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Stream
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/door/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Door
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/stairs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Stairs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/bomb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bomb
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/explosion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Explosion
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fire
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/arrow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Arrow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/hookshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hookshot
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/boomerang/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Boomerang
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Camera
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map-entities/custom-entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Custom Entity
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Custom States
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../files-specs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Files Specs
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Files Specs
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/properties-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quest Properties File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/database-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quest Database File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/main-script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Main Lua Script
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/logos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Logos and Icons
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Audio
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Audio
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/audio/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sounds
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/audio/musics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Musics
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/fonts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Fonts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../files-specs/languages/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Languages
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Languages
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/languages/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Translated Strings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/languages/dialogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Translated Dialogs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/sprite-data-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Sprite Data File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/map-data-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Map Definition File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/tileset-data-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Tileset Definition File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../files-specs/shader-data-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shader Description File
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Resources
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Scripts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/resource-packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resource Packs
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Tools
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Tools
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/zeal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zeal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/tools/zerobrane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ZeroBrane
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saved-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      Saved Data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#game-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game Commands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accessing-the-game-like-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accessing the game like tables
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions-of-solgame" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functions of sol.game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions of sol.game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solgameexistsfile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.exists(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solgamedeletefile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.delete(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solgameloadfile_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      sol.game.load(file_name)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#methods-of-the-type-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      Methods of the type game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Methods of the type game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gamesave" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:save()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_suspended" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_suspended()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_suspendedsuspended" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_suspended([suspended])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_paused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_pausedpaused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_paused([paused])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_pause_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_pause_allowed()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_pause_allowedpause_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_pause_allowed([pause_allowed])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_dialog_enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_dialog_enabled()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart_dialogdialog_id-info-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start_dialog(dialog_id, [info], [callback])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestop_dialogstatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:stop_dialog([status])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_game_over_enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_game_over_enabled()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestart_game_overhero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:start_game_over([hero])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamestop_game_overhero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:stop_game_over([hero])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_map()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_hero" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_hero()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_valuesavegame_variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_value(savegame_variable)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_valuesavegame_variable-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_value(savegame_variable, value)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_values()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_starting_location" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_starting_location()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_starting_locationmap_id-destination_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_starting_location([map_id, [destination_name]])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_transition_style()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_transition_style()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_life" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_life()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_life" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_life()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_max_lifelife" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_max_life(life)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_money" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_money()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_money" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_money()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_moneymoney" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_money(money)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_magic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_magic()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameadd_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:add_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_max_magic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_max_magic()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_max_magicmagic" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_max_magic(magic)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamehas_abilityability_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:has_ability(ability_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_abilityability_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_ability(ability_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_abilityability_name-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_ability(ability_name, level)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_itemitem_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_item(item_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamehas_itemitem_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:has_item(item_name)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_item_assignedslot" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_item_assigned(slot)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_item_assignedslot-item" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_item_assigned(slot, item)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_effectcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_effect(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_keyboard_bindingcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_keyboard_binding(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_command_keyboard_bindingcommand-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_command_keyboard_binding(command, key)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_command_joypad_bindingcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_command_joypad_binding(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_command_joypad_bindingcommand-joypad_string" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_command_joypad_binding(command, joypad_string)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamecapture_command_bindingcommand-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:capture_command_binding(command, [callback])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameis_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:is_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_commands_direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_commands_direction()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamesimulate_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:simulate_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamesimulate_command_releasedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:simulate_command_released(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_controls()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_controlscontrols" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_controls(controls)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_legacy_controls_storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_legacy_controls_storage()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameset_legacy_controls_storagelegacy_controls_storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:set_legacy_controls_storage([legacy_controls_storage])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gamecreate_cameraid-map_id-destination_id-transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:create_camera(id, map_id, [destination_id, [transition_style]])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameremove_cameracamera-transition_style" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:remove_camera(camera, [transition_style])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_cameras" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_cameras()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameget_maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:get_maps()
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-of-the-type-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events of the type game
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Events of the type game">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gameon_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_finished" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_finished()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_update" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_update()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_drawdst_surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_draw(dst_surface)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_map_changedmap-camera" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_map_changed(map, camera)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_world_changedprevious_world-new_world" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_world_changed(previous_world, new_world)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_paused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_paused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_unpaused" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_unpaused()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_dialog_starteddialog-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_dialog_started(dialog, [info])
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_dialog_finisheddialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_dialog_finished(dialog)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_game_over_started" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_game_over_started()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_game_over_finished" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_game_over_finished()
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_command_pressedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_command_pressed(command)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gameon_command_releasedcommand" class="md-nav__link">
+    <span class="md-ellipsis">
+      game:on_command_released(command)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-as-an-input-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      Events as an Input Handler
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="game">Game</h1>
+<h2 id="overview">Overview</h2>
+<p>This module provides a datatype <code>game</code> that represents a savegame.</p>
+<h3 id="saved-data">Saved Data</h3>
+<p>On a <code>game</code> object, you can access and modify everything that is saved. The data saved and restored by the engine are the following:</p>
+<ul>
+<li>starting location of the player (map and destination on this map),</li>
+<li>life (maximum and current),</li>
+<li>money (maximum and current),</li>
+<li>magic (maximum and current),</li>
+<li>built-in ability levels (like attacking, swimming, running, etc.).</li>
+<li>possession state of each saved equipment item,</li>
+<li>equipment item assigned to each item command slot,</li>
+<li>keyboard and joypad associations to game commands,</li>
+<li>any key-value pair that you need to store for your quest (see <a href="#gameget_values"><code>game:get_value()</code></a> and <a href="#gameset_valuesavegame_variable-value"><code>game:set_value()</code></a>).</li>
+</ul>
+<p>When a game is running, more features are available (like pausing the game, handling game commands, etc.). Only one game can be running at a time.</p>
+<h3 id="game-commands">Game Commands</h3>
+<p>Commands moved to <a href="../controls/">controls</a></p>
+<h3 id="accessing-the-game-like-tables">Accessing the game like tables</h3>
+<p>Objects of the <code>game</code> type are <code>userdata</code>, but like most Solarus Lua types, they can also be accessed like tables. This is especially useful for the game type to add, next to the built-in game features, your own quest-specific functions and data (like your HUD and your pause menu).</p>
+<h2 id="functions-of-solgame">Functions of <code>sol.game</code></h2>
+<h3 id="solgameexistsfile_name"><code>sol.game.exists(file_name)</code></h3>
+<p>Returns whether the specified savegame file exists.</p>
+<p>A valid quest write directory must be set (in your <a href="../../files-specs/properties-file/">quest.dat file</a> or by calling <a href="../general-features/#solmainset_quest_write_dirquest_write_dir"><code>sol.main.set_quest_write_dir()</code></a>), otherwise savegames cannot be used and this function generates a Lua error.</p>
+<dl>
+<dt><code>file_name</code> (string)</dt>
+<dd>Name of the file to test, relative to the <a href="../general-features/#solmainget_quest_write_dir">quest write directory</a>.</dd>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if there exists a file with this name in the quest write directory.</dd>
+</dl>
+<h3 id="solgamedeletefile_name"><code>sol.game.delete(file_name)</code></h3>
+<p>Deletes a savegame file.</p>
+<p>A valid quest write directory must be set (in your <a href="../../files-specs/properties-file/">quest.dat</a> file or by calling <a href="../general-features/#solmainset_quest_write_dirquest_write_dir"><code>sol.main.set_quest_write_dir()</code></a>), otherwise savegames cannot be used and this function generates a Lua error.</p>
+<dl>
+<dt><code>file_name</code> (string)</dt>
+<dd>Name of the file to delete, relative to the <a href="../general-features/#solmainget_quest_write_dir">quest write directory</a>.</dd>
+</dl>
+<h3 id="solgameloadfile_name"><code>sol.game.load(file_name)</code></h3>
+<p>Loads an existing savegame, or initializes a new one if it does not exist (but does not save it).</p>
+<p>A valid quest write directory must be set (in your <a href="../../files-specs/properties-file/">quest.dat</a> file or by calling <a href="../general-features/#solmainset_quest_write_dirquest_write_dir"><code>sol.main.set_quest_write_dir()</code></a>), otherwise savegames cannot be used and this function generates a Lua error.</p>
+<dl>
+<dt><code>file_name</code> (string)</dt>
+<dd>Name of a savegame file, relative to the to the <a href="../general-features/#solmainget_quest_write_dir">quest write directory</a>.</dd>
+<dt>Return value (game)</dt>
+<dd>The loaded (or created) game.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function does not start the game, it just loads the savegame file and initializes all <a href="../equipment-items/">equipment item scripts</a>. Then you can access the data saved in the savegame file and use the API of equipment items. To actually run the game, call <a href="#gamestart"><code>game:start</code></a></p>
+</div>
+<h2 id="methods-of-the-type-game">Methods of the type <code>game</code></h2>
+<h3 id="gamesave"><code>game:save()</code></h3>
+<p>Saves this game into its savegame file.</p>
+<p>A valid quest write directory must be set (in your <a href="../../files-specs/properties-file/">quest.dat file</a> or by calling <a href="../general-features/#solmainset_quest_write_dirquest_write_dir"><code>sol.main.set_quest_write_dir()</code></a>), otherwise savegames cannot be used and this function generates a Lua error.</p>
+<h3 id="gamestart"><code>game:start()</code></h3>
+<p>Runs this game.</p>
+<p>This function is typically called from your savegame menu, when the player chooses its savegame file.</p>
+<p>If another game was running, it is stopped automatically because only one game can be running at a time.</p>
+<p>You can also call this function to restart the current game itself, even if it was not saved recently (saved data will not be reset). This may be useful to restart the game after the <a href="#gameon_game_over_started">game-over sequence</a>.</p>
+<h3 id="gameis_started"><code>game:is_started()</code></h3>
+<p>Returns whether this game is currently running.</p>
+<p>Only one game can be running at a time.</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if this game is running.</dd>
+</dl>
+<h3 id="gameis_suspended"><code>game:is_suspended()</code></h3>
+<p>Returns whether this game is currently suspended.</p>
+<p>The game is suspended when at least one of the following conditions is true:</p>
+<ul>
+<li>the game is <a href="#gameis_paused">paused</a>,</li>
+<li>or a <a href="#gameis_dialog_enabled">dialog</a> is active,</li>
+<li>or the <a href="#gameis_game_over_enabled">game-over sequence</a> is active,</li>
+<li>or a transition between two maps is playing,</li>
+<li>or you explicitly called <a href="#gameset_suspendedsuspended"><code>game:set_suspended(true)</code></a>.</li>
+</ul>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if this game is currently suspended. Only possible when the game is running.</dd>
+</dl>
+<h3 id="gameset_suspendedsuspended"><code>game:set_suspended([suspended])</code></h3>
+<p>Suspends or unsuspends the game.</p>
+<p>Note that the game is also automatically suspended by the engine in the following situations:</p>
+<ul>
+<li>when the game is <a href="#gameis_paused">paused</a>,</li>
+<li>or when a <a href="#gameis_dialog_enabled">dialog</a> is active,</li>
+<li>or when the <a href="#gameis_game_over_enabled">game-over sequence</a> is active,</li>
+<li>or when a transition between two maps is playing.</li>
+</ul>
+<p>Therefore, if you call <code>game:set_suspended(false)</code> during one of these sequences, it will only take effect at the end of it.</p>
+<dl>
+<dt><code>suspended</code> (boolean, optional, default: <code>true</code>)</dt>
+<dd><code>true</code> to suspend the game, <code>false</code> to resume it.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the hero goes to another map, the game is automatically unsuspended after the map opening transition.</p>
+</div>
+<h3 id="gameis_paused"><code>game:is_paused()</code></h3>
+<p>Returns whether this game is currently paused.</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if this game is paused. Only possible when the game is running.</dd>
+</dl>
+<h3 id="gameset_pausedpaused"><code>game:set_paused([paused])</code></h3>
+<p>Pauses or resumes the game explictly.</p>
+<p>Note that by default, a built-in game command already exists to pause and unpause the game.</p>
+<dl>
+<dt><code>paused</code> (boolean, optional, default: <code>true</code>)</dt>
+<dd><code>true</code> to pause the game, <code>false</code> to unpause it. Only possible when the game is running.</dd>
+</dl>
+<h3 id="gameis_pause_allowed"><code>game:is_pause_allowed()</code></h3>
+<p>Returns whether the player can pause or unpause the <a href="#game">game</a>.</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if the player is allowed to pause the game.</dd>
+</dl>
+<h3 id="gameset_pause_allowedpause_allowed"><code>game:set_pause_allowed([pause_allowed])</code></h3>
+<p>Sets whether the player can pause or unpause the <a href="#game">game</a>.</p>
+<dl>
+<dt><code>pause_allowed</code> (boolean, optional, default: <code>true</code>)</dt>
+<dd><code>true</code> to allow the player to pause the game.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function applies to the built-in <a href="#game-commands">pause command</a>. Your script can still pause the game explicitly by calling <a href="#gameset_pausedpaused"><code>game:set_paused()</code></a>.</p>
+</div>
+<h3 id="gameis_dialog_enabled"><code>game:is_dialog_enabled()</code></h3>
+<p>Returns whether this game is currently showing a dialog.</p>
+<p>It does not matter whether the dialog is shown with the built-in, minimal dialog box or with your custom dialog box (see <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a>).</p>
+<p>Only possible when the game is running.</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if a dialog is being shown.</dd>
+</dl>
+<h3 id="gamestart_dialogdialog_id-info-callback"><code>game:start_dialog(dialog_id, [info], [callback])</code></h3>
+<p>Starts showing a dialog.</p>
+<p>A dialog must not be already active. This function returns immediately, but you can provide a callback that will be executed when the dialog finishes. The game is suspended during the dialog, like when it is paused.</p>
+<p>If the event <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a> is not defined, then the engine will show a default, minimal dialog system without decoration. The user will be able to close the dialog by pressing the action command (you don't need to call <a href="#gamestop_dialogstatus"><code>game:stop_dialog()</code></a>).</p>
+<p>On the contrary, if the event <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a> is defined, the engine calls it and does nothing else. This is the recommended way, because you can make your custom dialog box implementation with any feature you need. The game will be suspended until you call <a href="#gamestop_dialogstatus"><code>game:stop_dialog()</code></a> explicitly.</p>
+<dl>
+<dt><code>dialog_id</code> (string)</dt>
+<dd>Id of the dialog to show. The corresponding dialog must exist in the <a href="../../files-specs/languages/dialogs/">dialogs.dat</a> file of the current <a href="../language-functions/">language</a>.</dd>
+<dt><code>info</code> (any type except function, optional)</dt>
+<dd>Any information you want to pass to the <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a> event. You can use this parameter to include in the dialog any information that is only known at runtime, for example the name of the player, the best score of a mini-game or the time spent so far in the game. See the examples below.</dd>
+<dt><code>callback</code> (function, optional)</dt>
+<dd>A function to be called when the dialog finishes. A status parameter (possibly <code>nil</code>) is passed to your function: its value is the argument of <a href="#gamestop_dialogstatus"><code>game:stop_dialog()</code></a> and it represents the result of the dialog. This feature may be used by your dialog box system to return any useful information to the map script, like the answer chosen by the player if the dialog was a question, or whether the dialog was skipped.</dd>
+</dl>
+<p>Example of a small map script with an NPC that shows a simple dialog:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kr">function</span><span class="w"> </span><span class="nc">some_npc</span><span class="p">:</span><span class="nf">on_interaction</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="c1">-- Remember that you specify a dialog id, not directly the text to show.</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="c1">-- The text is defined in the dialogs.dat file of the current language.</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nv">map</span><span class="p">:</span><span class="nf">get_game</span><span class="p">():</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;welcome_to_my_house&quot;</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kr">end</span>
+</code></pre></div>
+<p>Here is a more complex example, with an NPC that asks a question. This example assumes that your dialog box system can ask questions to the player, and returns the answer as a boolean value passed to <a href="#gamestop_dialogstatus"><code>game:stop_dialog()</code></a>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">game</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">map</span><span class="p">:</span><span class="nf">get_game</span><span class="p">()</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kr">function</span><span class="w"> </span><span class="nc">another_npc</span><span class="p">:</span><span class="nf">on_interaction</span><span class="p">()</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nv">game</span><span class="p">:</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;give_me_100_rupees_please&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">answer</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="kr">if</span><span class="w"> </span><span class="nv">game</span><span class="p">:</span><span class="nf">get_money</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="nv">game</span><span class="p">:</span><span class="nf">remove_money</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="nv">game</span><span class="p">:</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;thanks&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">      </span><span class="kr">else</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">        </span><span class="nv">sol</span><span class="p">.</span><span class="py">audio</span><span class="p">.</span><span class="nf">play_sound</span><span class="p">(</span><span class="s2">&quot;wrong&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="nv">game</span><span class="p">:</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;not_enough_money&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">      </span><span class="kr">end</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="kr">else</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">      </span><span class="nv">game</span><span class="p">:</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;not_happy&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="kr">end</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span><span class="kr">end</span><span class="p">)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="kr">end</span>
+</code></pre></div>
+<p>Finally, to illustrate the use of the <code>info</code> parameter, let's modify the previous example to make the amount of money only determined at runtime. In other words, we want an NPC that can say "Please give me 100 rupees", but also "Please give me 25 rupees" or any number. Since the number is only known at runtime, it can no longer be hardcoded in the text of the <a href="../../files-specs/languages/dialogs/">dialog</a>. So let's assume that the text of the dialog contains instead a special sequence (like <code>"$v"</code>) to be substituted by the final value. (Note that <a href="../map-entities/shop-treasure/#dialogs-of-shop-treasures">shop treasures</a> use a very similar convention for their dialogs.)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">game</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">map</span><span class="p">:</span><span class="nf">get_game</span><span class="p">()</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kr">function</span><span class="w"> </span><span class="nc">another_npc</span><span class="p">:</span><span class="nf">on_interaction</span><span class="p">()</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="kd">local</span><span class="w"> </span><span class="nv">how_much</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">math.random</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="nv">game</span><span class="p">:</span><span class="nf">start_dialog</span><span class="p">(</span><span class="s2">&quot;give_me_x_rupees_please&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">how_much</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">answer</span><span class="p">)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">answer</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="kr">if</span><span class="w"> </span><span class="nv">game</span><span class="p">:</span><span class="nf">get_money</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nv">how_much</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="nv">game</span><span class="p">:</span><span class="nf">remove_money</span><span class="p">(</span><span class="nv">how_much</span><span class="p">)</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="c1">-- ... The rest is unchanged.</span>
+</code></pre></div>
+<p>To make this example work, you need a dialog box system that performs the substitution when <code>info</code> is set. See <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code>info</code> parameter of <a href="#gamestart_dialogdialog_id-info-callback"><code>game:start_dialog()</code></a> and the status parameter of the callback are a flexible way to make the map script communicate with the dialog box system in both directions.</p>
+<p>They can been seen as the parameter and the result (respectively) of the dialog being displayed. They can both be any value, like a table with many information.</p>
+</div>
+<h3 id="gamestop_dialogstatus"><code>game:stop_dialog([status])</code></h3>
+<p>Stops the current dialog.</p>
+<p>A dialog must be active when you call this function. The dialog stops being displayed and the game can resume. This function is typically called by your dialog box system when it wants to close the dialog.</p>
+<p>The <a href="#gameon_dialog_finisheddialog"><code>game:on_dialog_finished()</code></a> event is first called (if it is defined). Then, the callback that was passed to <a href="#gamestart_dialogdialog_id-info-callback"><code>game:start_dialog()</code></a> is called (if it was defined) with the <code>status</code> argument.</p>
+<dl>
+<dt><code>status</code> (any type, optional)</dt>
+<dd>Some information to return to the script that started the dialog. For example, you can pass the result of the dialog if it was a question, or whether it was skipped by the user before the end. See the <a href="#gamestart_dialogdialog_id-info-callback">examples above</a>.</dd>
+</dl>
+<h3 id="gameis_game_over_enabled"><code>game:is_game_over_enabled()</code></h3>
+<p>Returns whether this game is currently showing a game-over sequence.</p>
+<p>Only possible when the game is running.</p>
+<p>The game-over sequence automatically starts when the player's life gets to zero, or when you call <a href="#gamestart_game_overhero"><code>game:start_game_over()</code></a> explicitly. Define the event <a href="#gameon_game_over_started"><code>game:on_game_over_started()</code></a> to show your game-over menu. If you don't define this event, by default, there is no game-over sequence and the engine immediately restarts the game (but does not save it).</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if a game-over sequence is running.</dd>
+</dl>
+<h3 id="gamestart_game_overhero"><code>game:start_game_over([hero])</code></h3>
+<p>Starts the game-over sequence manually.</p>
+<p>Only possible when the game is running.</p>
+<p>This function is seldom needed since the game-over sequence automatically starts when the hero's life reaches zero. But you can use it if you want to start a game-over sequence even when the hero's life is greater than zero.</p>
+<dl>
+<dt><code>hero</code> (<a href="../map-entities/hero/">hero</a>, optional)</dt>
+<dd>The hero that triggers the game-over sequence. No value means the main hero.</dd>
+</dl>
+<h3 id="gamestop_game_overhero"><code>game:stop_game_over([hero])</code></h3>
+<p>Finishes the game-over sequence of the hero.</p>
+<p>Only possible during a game-over sequence.</p>
+<p>The game is suspended during the whole game-over sequence. Call this function to resume it. If the <a href="#gameget_life">life</a> is still zero at this point, then the engine automatically restores full life.</p>
+<dl>
+<dt><code>hero</code> (<a href="../map-entities/hero/">hero</a>, optional)</dt>
+<dd>The hero whose the game-over sequence should be stopped. No value means the main hero.</dd>
+</dl>
+<h3 id="gameget_map"><code>game:get_map()</code></h3>
+<p>Returns the current map.</p>
+<p>If more than one maps are loaded, returns the one that has the default hero if any.
+Otherwise, returns the first map of the current maps.</p>
+<p>Returns <code>nil</code> if the game is not running, or if the game has no map initialized yet, typically from <code>game:on_started()</code>.</p>
+<dl>
+<dt>Return value (<a href="../map/">map</a> or <code>nil</code>)</dt>
+<dd>The current map of this game, or <code>nil</code> if no map is currently running.</dd>
+</dl>
+<h3 id="gameget_hero"><code>game:get_hero()</code></h3>
+<p>Returns one of the current <a href="../map-entities/hero/">heroes</a>.</p>
+<p>Heroes are <a href="../map-entities/">map entities</a> that can follow cameras from map to map. For this reason, they can be seen as belonging to the game more than to the current maps. That's why this function exists.</p>
+<dl>
+<dt>Return value (<a href="../map-entities/hero/">hero</a> or <code>nil</code>)</dt>
+<dd>The hero, or <code>nil</code> if the game is not running.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_map():get_entity("hero")</code> if there is only one map / one hero.</p>
+</div>
+<h3 id="gameget_valuesavegame_variable"><code>game:get_value(savegame_variable)</code></h3>
+<p>Returns a saved value.</p>
+<dl>
+<dt><code>savegame_variable</code> (string)</dt>
+<dd>Name of the value to get from the savegame.</dd>
+<dt>Return value (string or number or boolean or <code>nil</code>)</dt>
+<dd>The corresponding value (<code>nil</code> if no value is defined with this key).</dd>
+</dl>
+<h3 id="gameset_valuesavegame_variable-value"><code>game:set_value(savegame_variable, value)</code></h3>
+<p>Sets a value in the savegame.</p>
+<p>This function allows to store key-value pairs in the savegame. Values can be strings, integers or booleans.</p>
+<dl>
+<dt><code>savegame_variable</code> (string)</dt>
+<dd>Name of the value to save (must contain alphanumeric characters or <code>'_'</code> only, and must start with a letter).</dd>
+<dt><code>value</code> (string or number or boolean or <code>nil</code>)</dt>
+<dd>The value to set, or <code>nil</code> to unset this value.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method changes a value, but remember that the change will be saved in the savegame file only when you call <a href="#gamesave"><code>game:save()</code></a>.</p>
+</div>
+<h3 id="gameget_values"><code>game:get_values()</code></h3>
+<p>Returns all saved values.</p>
+<p>This also include all built-in saved values, i.e. the ones starting with an underscore character <code>'_'</code>.</p>
+<dl>
+<dt>Return value (table)</dt>
+<dd>A table where every key-value pair is a savegame variable (a string) and its associated value (a string, an integer or a boolean).</dd>
+</dl>
+<h3 id="gameget_starting_location"><code>game:get_starting_location()</code></h3>
+<p>Returns the location where the hero is placed when this game is started or restarted.</p>
+<dl>
+<dt>Return value 1 (string or <code>nil</code>)</dt>
+<dd>Id of the starting map. <code>nil</code> means that it was not set: in this case, the first map declared in <a href="../../files-specs/database-file/">project_db.dat</a> will be used.</dd>
+<dt>Return value 2 (string or <code>nil</code>)</dt>
+<dd>Name of the destination where the hero will be placed on that map. <code>nil</code> means that it was not set: in this case, the default destination entity of that map will be used.</dd>
+</dl>
+<h3 id="gameset_starting_locationmap_id-destination_name"><code>game:set_starting_location([map_id, [destination_name]])</code></h3>
+<p>Sets the location where the hero should be placed when this game is started or restarted.</p>
+<dl>
+<dt><code>map_id</code> (string, optional)</dt>
+<dd>Id of the starting map. By default, the first map declared in <a href="../../files-specs/database-file/">project_db.dat</a> is used.</dd>
+<dt><code>destination_name</code> (string, optional, requires: <code>map_id</code>)</dt>
+<dd>Name of the destination where the hero should be placed on that map. By default, the default destination of the map is used.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When the hero moves from a map to another map that belongs to a different world (for example, from a dungeon to the outside world) using a destination entity, by default, the starting location is automatically set to this point.</p>
+<p>If this behavior is okay for your quest, you never need to call this function except the first time: when initializing a new savegame file.</p>
+<p>This behavior can be changed by setting the "Update starting location" property of destinations, from Solarus Editor or from a script (with <a href="../map-entities/destination/#destinationset_starting_location_modemode"><code>destination:set_starting_location_mode()</code></a>).</p>
+</div>
+<h3 id="gameget_transition_style"><code>game:get_transition_style()</code></h3>
+<p>Returns the style of transition to use by default when changing maps.</p>
+<p>This transition style is used when the game starts, and when calling <a href="../map-entities/hero/#heroteleportmap_id-destination_name-transition_style"><code>hero:teleport()</code></a> without specifying the style of transition.</p>
+<dl>
+<dt>Return value (string)</dt>
+<dd>
+<p>The default transition style. Can be one of:</p>
+<ul>
+<li><code>"immediate"</code>: No transition effect.</li>
+<li><code>"fade"</code>: Fade-out and fade-in effect (default).</li>
+<li><code>"scrolling"</code>: Scrolling between adjacent maps.</li>
+</ul>
+</dd>
+</dl>
+<h3 id="gameset_transition_style"><code>game:set_transition_style()</code></h3>
+<p>Sets the style of transition to use by default when changing maps.</p>
+<p>This transition style is used when the game starts, and when calling <a href="../map-entities/hero/#heroteleportmap_id-destination_name-transition_style"><code>hero:teleport()</code></a> without specifying the style of transition.</p>
+<dl>
+<dt>Return value (string)</dt>
+<dd>The default transition style. See <a href="#gameget_transition_style"><code>game:get_transition_style()</code></a> for the possible values.</dd>
+</dl>
+<h3 id="gameget_life"><code>game:get_life()</code></h3>
+<p>Returns the current level of life of the player.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The current life.</dd>
+</dl>
+<h3 id="gameset_lifelife"><code>game:set_life(life)</code></h3>
+<p>Sets the level of life of the player.</p>
+<p>A negative value will be replaced by zero. A value greater than than the maximum level of life will be replaced by the maximum value.</p>
+<dl>
+<dt><code>life</code> (number)</dt>
+<dd>Number of life points to set.</dd>
+</dl>
+<h3 id="gameadd_lifelife"><code>game:add_life(life)</code></h3>
+<p>Adds some life to the player.</p>
+<dl>
+<dt><code>life</code> (number)</dt>
+<dd>Number of life points to add. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_life(game:get_life() + life)</code>.</p>
+</div>
+<h3 id="gameremove_lifelife"><code>game:remove_life(life)</code></h3>
+<p>Removes some life from the player.</p>
+<dl>
+<dt><code>life</code> (number)</dt>
+<dd>Number of life points to remove. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_life(game:get_life() - life)</code>.</p>
+</div>
+<h3 id="gameget_max_life"><code>game:get_max_life()</code></h3>
+<p>Returns the maximum level of life of the player.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The maximum number of life points.</dd>
+</dl>
+<h3 id="gameset_max_lifelife"><code>game:set_max_life(life)</code></h3>
+<p>Sets the maximum level of life of the player.</p>
+<dl>
+<dt><code>life</code> (number)</dt>
+<dd>Maximum number of life points to set. Must be a positive number.</dd>
+</dl>
+<h3 id="gameadd_max_lifelife"><code>game:add_max_life(life)</code></h3>
+<p>Increases the maximum level of life of the player.</p>
+<dl>
+<dt><code>life</code> (number)</dt>
+<dd>Maximum number of life points to add to the maximum. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_max_life(game:get_max_life() + life)</code>.</p>
+</div>
+<h3 id="gameget_money"><code>game:get_money()</code></h3>
+<p>Returns the amount of money of the player.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The current amount of money.</dd>
+</dl>
+<h3 id="gameset_moneymoney"><code>game:set_money(money)</code></h3>
+<p>Sets the amount of money of the player.</p>
+<p>A negative value will be replaced by zero. A value greater than than the maximum amount of money will be replaced by the maximum amount.</p>
+<dl>
+<dt><code>money</code> (number)</dt>
+<dd>The amount of money to set.</dd>
+</dl>
+<h3 id="gameadd_moneymoney"><code>game:add_money(money)</code></h3>
+<p>Adds some money to the player.</p>
+<dl>
+<dt><code>money</code> (number)</dt>
+<dd>Amount of money to add. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_money(game:get_money() + money)</code>.</p>
+</div>
+<h3 id="gameremove_moneymoney"><code>game:remove_money(money)</code></h3>
+<p>Removes some money from the player.</p>
+<dl>
+<dt><code>money</code> (number)</dt>
+<dd>Amount of money to remove. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_money(game:get_money() - money)</code>.</p>
+</div>
+<h3 id="gameget_max_money"><code>game:get_max_money()</code></h3>
+<p>Returns the maximum amount of money of the player.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The maximum money.</dd>
+</dl>
+<h3 id="gameset_max_moneymoney"><code>game:set_max_money(money)</code></h3>
+<p>Sets the maximum amount of money of the player.</p>
+<dl>
+<dt><code>money</code> (number)</dt>
+<dd>Maximum money to set. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<h3 id="gameget_magic"><code>game:get_magic()</code></h3>
+<p>Returns the current number of magic points.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The current number of magic points.</dd>
+</dl>
+<h3 id="gameset_magicmagic"><code>game:set_magic(magic)</code></h3>
+<p>Sets the amount of magic points of the player.</p>
+<p>A negative value will be replaced by zero. A value greater than than the maximum number of magic points will be replaced by that maximum.</p>
+<dl>
+<dt><code>magic</code> (number)</dt>
+<dd>The number of magic points to set.</dd>
+</dl>
+<h3 id="gameadd_magicmagic"><code>game:add_magic(magic)</code></h3>
+<p>Adds some magic points to the player.</p>
+<dl>
+<dt><code>magic</code> (number)</dt>
+<dd>Number of magic points to add. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_magic(game:get_magic() + magic)</code>.</p>
+</div>
+<h3 id="gameremove_magicmagic"><code>game:remove_magic(magic)</code></h3>
+<p>Removes some magic points from the player.</p>
+<dl>
+<dt><code>magic</code> (number)</dt>
+<dd>Number of magic points to remove. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:set_magic(game:get_magic() - magic)</code>.</p>
+</div>
+<h3 id="gameget_max_magic"><code>game:get_max_magic()</code></h3>
+<p>Returns the maximum number of magic points.</p>
+<dl>
+<dt>Return value (number)</dt>
+<dd>The maximum number of magic points.</dd>
+</dl>
+<h3 id="gameset_max_magicmagic"><code>game:set_max_magic(magic)</code></h3>
+<p>Sets the maximum number of magic points.</p>
+<dl>
+<dt><code>magic</code> (number)</dt>
+<dd>The maximum number of magic points to set. Must be a positive number or <code>0</code>.</dd>
+</dl>
+<h3 id="gamehas_abilityability_name"><code>game:has_ability(ability_name)</code></h3>
+<p>Returns whether the player has a built-in ability.</p>
+<dl>
+<dt><code>ability_name</code> (string)</dt>
+<dd>Name of the ability to get (see <a href="#gameget_abilityability_name"><code>game:get_ability()</code></a> for the list of valid ability names).</dd>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if the player has this ability.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_ability(ability_name) &gt; 0</code>.</p>
+</div>
+<h3 id="gameget_abilityability_name"><code>game:get_ability(ability_name)</code></h3>
+<p>Returns the level of a built-in ability.</p>
+<p>Built-in ability levels indicate whether the hero can perform some built-in actions like attacking, swimming or running. The initial value is <code>0</code> unless specified otherwise.</p>
+<dl>
+<dt><code>ability_name</code> (string)</dt>
+<dd>
+<p>Name of the ability to get. Valid ability names are:</p>
+<ul>
+<li><code>"sword"</code>: Using the sword when pressing the attack command. Determines the default sword sprite.</li>
+<li><code>"sword_spin_attack"</code>: Ability to make a spin attack. 1 is a normal spin attack, 2 is a super spin attack where the hero makes circles.</li>
+<li><code>"sword_knowledge"</code>: Ability to make the super spin-attack. This is deprecated and equivalent to a <code>sword_spin_attack</code> ability value of 2.</li>
+<li><code>"tunic"</code>: Resistance level that reduces the damage received by the hero. Determines the default sprite used for the hero's body. The initial value is <code>1</code></li>
+<li><code>"shield"</code>: Protection against enemies. Allows to avoid some attacks. Determines the default shield sprite.</li>
+<li><code>"lift"</code>: Ability to <a href="../map-entities/#entityget_weight">lift other entities</a>.</li>
+<li><code>"swim"</code>: Ability to swim in deep water.</li>
+<li><code>"jump_over_water"</code>: Automatically jumping when arriving into water without the <code>"swim"</code> ability.</li>
+<li><code>"run"</code>: Running when pressing the action command.</li>
+<li><code>"push"</code>: Trying to push when walking towards an obstacle. The initial value is <code>1</code></li>
+<li><code>"grab"</code>: Grabbing the faced obstacle when pressing the action command. The initial value is <code>1</code></li>
+<li><code>"pull"</code>: Pulling the faced obstacle the hero is grabbing. The initial value is <code>1</code></li>
+<li><code>"detect_weak_walls"</code>: Notifying the player with a sound when a weak wall is nearby.</li>
+</ul>
+</dd>
+<dt>Return value (number)</dt>
+<dd>Level of this ability (<code>0</code> means not having this ability yet).</dd>
+</dl>
+<h3 id="gameset_abilityability_name-level"><code>game:set_ability(ability_name, level)</code></h3>
+<p>Sets the level of an ability.</p>
+<dl>
+<dt><code>ability_name</code> (string)</dt>
+<dd>Name of the ability to set (see <a href="#gameget_abilityability_name"><code>game:get_ability()</code></a> for the list of valid ability names).</dd>
+<dt><code>level</code> (number)</dt>
+<dd>Level of this ability to set (<code>0</code> removes the ability).</dd>
+</dl>
+<h3 id="gameget_itemitem_name"><code>game:get_item(item_name)</code></h3>
+<p>Returns an equipment item.</p>
+<dl>
+<dt><code>item_name</code> (string)</dt>
+<dd>Name of the item to get.</dd>
+<dt>Return value (<a href="../equipment-items/">item</a>)</dt>
+<dd>The corresponding equipment item.</dd>
+</dl>
+<h3 id="gamehas_itemitem_name"><code>game:has_item(item_name)</code></h3>
+<p>Returns whether the player has the specified <a href="../equipment-items/">equipment item</a> (only for a saved item).</p>
+<dl>
+<dt><code>item_name</code> (string)</dt>
+<dd>Name of the item to check.</dd>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if the player has at least the first variant of this item.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_item(item_name):get_variant() &gt; 0</code>.</p>
+</div>
+<h3 id="gameget_item_assignedslot"><code>game:get_item_assigned(slot)</code></h3>
+<p>Returns the equipment item assigned to a slot.</p>
+<dl>
+<dt><code>slot</code> (number)</dt>
+<dd>The slot to get (<code>1</code> or <code>2</code>).</dd>
+<dt>Return value (<a href="../equipment-items/">item</a> or <code>nil</code>)</dt>
+<dd>The equipment item associated to this slot (<code>nil</code> means none).</dd>
+</dl>
+<h3 id="gameset_item_assignedslot-item"><code>game:set_item_assigned(slot, item)</code></h3>
+<p>Assigns an equipment item to a slot.</p>
+<dl>
+<dt><code>slot</code> (number)</dt>
+<dd>The slot to set (<code>1</code> or <code>2</code>).</dd>
+<dt><code>item</code> (<a href="../equipment-items/">item</a> or <code>nil</code>)</dt>
+<dd>The equipment item to associate to this slot, or <code>nil</code> to make the slot empty.</dd>
+</dl>
+<h3 id="gameget_command_effectcommand"><code>game:get_command_effect(command)</code></h3>
+<p>Returns the current built-in effect of a game command.</p>
+<p>This function is useful if you want to show a HUD that indicates to the player the current effect of pressing a game command, especially for command <code>"action"</code> whose effect changes a lot depending on the context.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (string or <code>nil</code>)</dt>
+<dd>
+<p>A string describing the current built-in effect of this game command. <code>nil</code> means that this command has currently no built-in effect (for example because the game is paused). Possible values are:</p>
+<ul>
+<li>For command <code>"action"</code>: <code>"next"</code>, <code>"look"</code>, <code>"open"</code>, <code>"lift"</code>, <code>"throw"</code>, <code>"grab"</code>, <code>"speak"</code>, <code>"swim"</code>, <code>"run"</code> or <code>nil</code></li>
+<li>For command <code>"attack"</code>: <code>"sword"</code> or <code>nil</code></li>
+<li>For command <code>"pause"</code>: <code>"pause"</code>, <code>"return"</code> or <code>nil</code></li>
+<li>For command <code>"item_1"</code>: <code>"use_item_1"</code> or <code>nil</code></li>
+<li>For command <code>"item_2"</code>: <code>"use_item_2"</code> or <code>nil</code></li>
+<li>For command <code>"right"</code>: <code>"move_right"</code> or <code>nil</code></li>
+<li>For command <code>"left"</code>: <code>"move_left"</code> or <code>nil</code></li>
+<li>For command <code>"up"</code>: <code>"move_up"</code> or <code>nil</code></li>
+<li>For command <code>"down"</code>: <code>"move_down"</code> or <code>nil</code></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All these built-in game commands are initially mapped to some default keyboard and joypad inputs. You can use <a href="#gameset_command_keyboard_bindingcommand-key"><code>game:set_command_keyboard_binding()</code></a>, <a href="#gameset_command_joypad_bindingcommand-joypad_string"><code>game:set_command_joypad_binding()</code></a> and <a href="#gamecapture_command_bindingcommand-callback"><code>game:capture_command_binding()</code></a> to change or even disable these mappings.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is also possible to override the behavior of game commands by intercepting the events <a href="#gameon_command_pressedcommand"><code>game:on_command_pressed()</code></a> <a href="#gameon_command_releasedcommand"><code>game:on_command_released()</code></a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():get_effect(command)</code>.</p>
+</div>
+<h3 id="gameget_command_keyboard_bindingcommand"><code>game:get_command_keyboard_binding(command)</code></h3>
+<p>Returns the keyboard key that triggers the specified game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (string or <code>nil</code>)</dt>
+<dd>Name of the keyboard key that triggers this game command, or <code>nil</code> if no keyboard key is mapped to this game command.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():get_keyboard_binding(command)</code>.</p>
+</div>
+<h3 id="gameset_command_keyboard_bindingcommand-key"><code>game:set_command_keyboard_binding(command, key)</code></h3>
+<p>Sets the keyboard key that triggers a game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt><code>key</code> (string or <code>nil</code>)</dt>
+<dd>Name of the keyboard key that should trigger this game command (<code>nil</code> means none).</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If this keyboard key was already mapped to a command, keyboard keys of both commands are switched.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():set_keyboard_binding(command, key)</code>.</p>
+</div>
+<h3 id="gameget_command_joypad_bindingcommand"><code>game:get_command_joypad_binding(command)</code></h3>
+<p>Returns the joypad input that triggers the specified game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (string)</dt>
+<dd>Joypad binding code (see <a href="../controls/#controlsset_joypad_bindingcommand-button">controls</a>)</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():get_joypad_binding(command)</code>.</p>
+</div>
+<h3 id="gameset_command_joypad_bindingcommand-joypad_string"><code>game:set_command_joypad_binding(command, joypad_string)</code></h3>
+<p>Sets the joypad input that should trigger the specified game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt><code>joypad_string</code> (string)</dt>
+<dd>Joypad binding code (see <a href="../controls/#controlsset_joypad_bindingcommand-button">controls</a>)</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If this joypad input was already mapped to a command, joypad inputs of both commands are switched.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():set_joypad_binding(command, joypad_string)</code>.</p>
+</div>
+<h3 id="gamecapture_command_bindingcommand-callback"><code>game:capture_command_binding(command, [callback])</code></h3>
+<p>Makes the next keyboard or joypad input become the new binding for the specified game command.</p>
+<p>This function returns immediately. After you call it, the next time the player presses a keyboard key or performs a joypad input, this input is treated differently: instead of being forwarded to your script or handled by the engine as usual, it automatically becomes the new keyboard or joypad binding for a game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt><code>callback</code> (function, optional)</dt>
+<dd>A function to call when the new input occurs.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the keyboard (or joypad) input was already mapped to a command, keyboard (or joypad) inputs of both commands are switched.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():capture_bindings(command, callback)</code>.</p>
+</div>
+<h3 id="gameis_command_pressedcommand"><code>game:is_command_pressed(command)</code></h3>
+<p>Returns whether a built-in game command is currently pressed.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if this game command is currently pressed by the player.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():is_pressed(command)</code>.</p>
+</div>
+<h3 id="gameget_commands_direction"><code>game:get_commands_direction()</code></h3>
+<p>Returns the direction (in an 8-direction system) formed by the combination of directional game commands currently pressed by the player.</p>
+<dl>
+<dt>Return value (number or <code>nil</code>)</dt>
+<dd>The direction wanted by the player (<code>0</code> to <code>7</code>), or <code>nil</code> for no direction. No direction means that no directional command is pressed, or that contradictory directional commands are pressed, like left and right at the same time (impossible with most joypads, but easy with a keyboard).</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is provided for convenience. Its result can also be computed by calling <a href="#gameis_command_pressedcommand"><code>game:is_command_pressed()</code></a> four times (with the four directional game commands).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():get_direction()</code>.</p>
+</div>
+<h3 id="gamesimulate_command_pressedcommand"><code>game:simulate_command_pressed(command)</code></h3>
+<p>Creates a command pressed input event.</p>
+<p>Everything acts like if the player had just pressed an input mapped to this game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():simulate_pressed(command)</code>.</p>
+</div>
+<h3 id="gamesimulate_command_releasedcommand"><code>game:simulate_command_released(command)</code></h3>
+<p>Creates a command released input event.</p>
+<p>Everything acts like if the player had just released an input mapped to this game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of a game command. Valid commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Equivalent to <code>game:get_controls():simulate_released(command)</code>.</p>
+</div>
+<h3 id="gameget_controls"><code>game:get_controls()</code></h3>
+<p>Gets the <a href="../controls/">controls</a> object bound to the game (and the hero in the default case).</p>
+<dl>
+<dt>Return value (<a href="../controls/">controls</a>)</dt>
+<dd>Main controls of the game.</dd>
+</dl>
+<h3 id="gameset_controlscontrols"><code>game:set_controls(controls)</code></h3>
+<p>Sets the <a href="../controls/">controls</a> object bound to the game.</p>
+<dl>
+<dt><code>controls</code> (<a href="../controls/">controls</a>)</dt>
+<dd>Controls to set as main game controls.</dd>
+</dl>
+<h3 id="gameget_legacy_controls_storage"><code>game:get_legacy_controls_storage()</code></h3>
+<p>Returns whether main controls should be stored the legacy way (pre Solarus 2.0). See <a href="#gameset_legacy_controls_storagelegacy_controls_storage"><code>game:set_legacy_controls_storage()</code></a> for more details.</p>
+<dl>
+<dt>Return value (boolean)</dt>
+<dd><code>true</code> if legacy controls storage is enabled.</dd>
+</dl>
+<h3 id="gameset_legacy_controls_storagelegacy_controls_storage"><code>game:set_legacy_controls_storage([legacy_controls_storage])</code></h3>
+<p>Sets whether main controls should be stored the legacy way (pre Solarus 2.0).</p>
+<p>When legacy storage is enabled, controls are loaded and saved automtically with this savegame, but with the following historical limitations:</p>
+<ul>
+<li>Does not support multiple heroes: only saves controls of the main hero.</li>
+<li>Limited support of multiple inputs bound to the same command: at most, only one keyboard input plus one joypad input.</li>
+<li>Does not support custom commands: scripts have to load and save them on their own.</li>
+<li>Does not apply to menus outside a game (like title screens) because this stores bindings in a savegame.</li>
+</ul>
+<p>The default value is <code>false</code> to allow maximum customization. You can still enable this option if you are okay with the limitations or if your quest was designed before Solarus 2.0.</p>
+<dl>
+<dt><code>legacy_controls_storage</code> (boolean, optional, default: <code>true</code>)</dt>
+<dd><code>true</code> to enable legacy controls storage.</dd>
+</dl>
+<h3 id="gamecreate_cameraid-map_id-destination_id-transition_style"><code>game:create_camera(id, map_id, [destination_id, [transition_style]])</code></h3>
+<p>Creates a new camera on the map with id <code>map_id</code>. If the map is already loaded, camera is added to currently running map, else it loads the new map.</p>
+<dl>
+<dt><code>id</code> (string)</dt>
+<dd>Name of this new camera.</dd>
+<dt><code>map_id</code> (string)</dt>
+<dd>Id of the map to create this camera onto</dd>
+<dt><code>destination_id</code> (string or <code>nil</code>, optional)</dt>
+<dd>Id of the destination that this camera should look at when created</dd>
+<dt><code>transition_style</code> (string, optional, requires: <code>destination_id</code>)</dt>
+<dd>Style of the transition the camera will use to fade-in.</dd>
+</dl>
+<h3 id="gameremove_cameracamera-transition_style"><code>game:remove_camera(camera, [transition_style])</code></h3>
+<p>Remove a camera from this game. If the camera was the last on its map, the map gets unloaded and removed. This is different from <code>camera:remove()</code> that means removing the camera from the map.</p>
+<dl>
+<dt><code>camera</code> (<a href="../map-entities/camera/">camera</a>)</dt>
+<dd>Camera to remove.</dd>
+<dt><code>transition_style</code> (string, optional)</dt>
+<dd>Style of the transition the camera will use to fade-out.</dd>
+</dl>
+<h3 id="gameget_cameras"><code>game:get_cameras()</code></h3>
+<p>Gets an iterator to all the cameras in the game, note that each of cameras could be on a separate map.</p>
+<h3 id="gameget_maps"><code>game:get_maps()</code></h3>
+<p>Gets an iterator to all the maps currently loaded.</p>
+<h2 id="events-of-the-type-game">Events of the type <code>game</code></h2>
+<p>Events are callback methods automatically called by the engine if you define them. In the case of a game, they are only called on the game currently running, if any.</p>
+<h3 id="gameon_started"><code>game:on_started()</code></h3>
+<p>Called when this game starts running (including when you restart the same game).</p>
+<h3 id="gameon_finished"><code>game:on_finished()</code></h3>
+<p>Called when this game stops running (including when you restart the same game).</p>
+<h3 id="gameon_update"><code>game:on_update()</code></h3>
+<p>Called at each cycle of the main loop while this game is running.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As this function is called at each cycle, it is recommended to use other solutions when possible, like <a href="../timers/">timers</a> and other events.</p>
+</div>
+<h3 id="gameon_drawdst_surface"><code>game:on_draw(dst_surface)</code></h3>
+<p>Called when the game has just been redrawn by the engine.</p>
+<p>The engine has already drawn the current map, since the map is always drawn before the game. If the game has <a href="../menus/">menus</a>, these menu are not drawn yet at this point. Use this event if you want to draw some additional content before the menus.</p>
+<dl>
+<dt><code>dst_surface</code> (<a href="../drawable-objects/surface/">surface</a>)</dt>
+<dd>The surface where the game is drawn.</dd>
+</dl>
+<h3 id="gameon_map_changedmap-camera"><code>game:on_map_changed(map, camera)</code></h3>
+<p>Called when the player has just entered a map.</p>
+<p>The new map is already started at this point. For example, you may use this event if some parts of your HUD needs to be changed on particular maps.</p>
+<dl>
+<dt><code>map</code> (<a href="../map/">map</a>)</dt>
+<dd>The new active map.</dd>
+<dt><code>camera</code> (<a href="../map-entities/camera/">camera</a>)</dt>
+<dd>The camera that transitioned to this map</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you <a href="#gamestart">start or restart</a> the game, this event is always called, even if the new run happens to start on the same map as where the previous run finished.</p>
+</div>
+<h3 id="gameon_world_changedprevious_world-new_world"><code>game:on_world_changed(previous_world, new_world)</code></h3>
+<p>Called when the player has just entered a map whose <a href="../map/#mapget_world">world</a> is different from the previous one.</p>
+<p>Recall that maps without a world property are considered to be in their own world, different to all other maps. Therefore, if at least one of the previous and the new map has no world property, this event is necessarily called.</p>
+<p>This event is called right after <a href="#gameon_map_changedmap-camera"><code>game:on_map_changed()</code></a>.</p>
+<dl>
+<dt><code>previous_world</code> (string or <code>nil</code>)</dt>
+<dd>The world of the previous map if any, or <code>nil</code> if the previous map had no world set or if there was no previous map.</dd>
+<dt><code>new_world</code> (string or <code>nil</code>)</dt>
+<dd>The world of the new map if any, or <code>nil</code> if the mew map had no world set.</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you <a href="#gamestart">start or restart</a> the game, this event is always called, even if the new happens to start on a map with the same world (or even on the same map) as where the previous run finished.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since the world is considered to be different from any other</p>
+</div>
+<h3 id="gameon_paused"><code>game:on_paused()</code></h3>
+<p>Called when the game has just been paused.</p>
+<p>The game may have been paused by the player (by pressing the <code>"pause"</code>game command) or by you (by calling <a href="#gameset_pausedpaused"><code>game:set_paused(true)</code></a>).</p>
+<p>This function is typically the place where you should start your pause menu.</p>
+<h3 id="gameon_unpaused"><code>game:on_unpaused()</code></h3>
+<p>Called when the game is being resumed.</p>
+<p>The game may have been unpaused by the player (by pressing the <code>"pause"</code>game command) or by you (by calling <a href="#gameset_pausedpaused"><code>game:set_paused(false)</code></a>).</p>
+<p>This is probably a good place to stop your pause menu.</p>
+<h3 id="gameon_dialog_starteddialog-info"><code>game:on_dialog_started(dialog, [info])</code></h3>
+<p>Called when a dialog starts.</p>
+<p>The dialog may be triggered by a Lua script (by calling <a href="#gamestart_dialogdialog_id-info-callback"><code>game:start_dialog()</code></a>) or by the engine in various situations (for example when finding a treasure).</p>
+<p>If this event is not defined, the engine shows a minimal dialog box without decoration and you have nothing else to do.</p>
+<p>If this event is defined, the engine does nothing and your script is responsible to show the dialog in any way you want, and to close it later by calling <a href="#gamestop_dialogstatus"><code>game:stop_dialog()</code></a>. It is recommended to implement your dialog system as a <a href="../menus/">menu</a>: if you do so, you will automatically get called by the engine when a command is pressed, when you need to draw the dialog box on the screen, etc.</p>
+<dl>
+<dt><code>dialog</code> (table)</dt>
+<dd>
+<p>All properties of the dialog to show. This table is identical to the one returned by <a href="../language-functions/#sollanguageget_dialogdialog_id"><code>sol.language.get_dialog()</code></a>. It is a table with at least the following two entries:</p>
+<dl>
+<dt><code>dialog_id</code> (string)</dt>
+<dd>Id of the dialog.</dd>
+<dt><code>text</code> (string)</dt>
+<dd>Text of the dialog in the current language. It may have several lines. When it is not empty, it always ends with a newline character.</dd>
+</dl>
+<p>The table also contains all custom entries defined in <a href="../../files-specs/languages/dialogs/">text/dialogs.dat</a> for this dialog. These custom entries always have string keys and string values. Values that were defined as numbers in <code>"text/dialogs.dat"</code> are replaced in this table by their string representation, and values that were defined as booleans are replaced by the string <code>"1"</code> for <code>true</code> and <code>"0"</code> for <code>false</code></p>
+</dd>
+<dt><code>info</code> (any type except function, optional)</dt>
+<dd>Some additional information for this particular dialog. You can get here some data that is only known at runtime. See the examples of <a href="#gamestart_dialogdialog_id-info-callback"><code>game:start_dialog()</code></a>.</dd>
+</dl>
+<h3 id="gameon_dialog_finisheddialog"><code>game:on_dialog_finished(dialog)</code></h3>
+<p>Called when the current dialog stops.</p>
+<dl>
+<dt><code>dialog</code> (table)</dt>
+<dd>All properties of the dialog that was shown. See <a href="#gameon_dialog_starteddialog-info"><code>game:on_dialog_started()</code></a> for a description of this table.</dd>
+</dl>
+<h3 id="gameon_game_over_started"><code>game:on_game_over_started()</code></h3>
+<p>Called when a game-over sequence starts.</p>
+<p>This event is called when the player's life reaches zero, as soon as the <a href="../map-entities/hero/">hero</a> is in a state that allows game-over. It is also called if you started a game-over sequence manually with <a href="#gamestart_game_overhero"><code>game:start_game_over()</code></a>.</p>
+<p>If this event is not defined, there is no game-over sequence: the game restarts immediately, like if you called <a href="#gamestart"><code>game:start()</code></a>, and the full life of the player is restored.</p>
+<p>If this event is defined, the engine does nothing except suspending the game. Your script is then responsible to show a game-over sequence in any way you want, and to call <a href="#gamestop_game_overhero"><code>game:stop_game_over()</code></a> once you have finished.</p>
+<p>For instance, you may create a <a href="#gamestart_dialogdialog_id-info-callback">dialog</a> that lets the player <a href="#gamestart">restart the game</a> or <a href="#gamesave">save</a> and <a href="../general-features/#solmainreset">quit</a>, or a <a href="../menus/">menu</a> with more options.</p>
+<p>Actually, it is not even required to restart or quit the game after your game-over sequence (even if this is the most common case). Indeed, you can also just resume the game. In this case, the game continues normally like if nothing happened.</p>
+<h3 id="gameon_game_over_finished"><code>game:on_game_over_finished()</code></h3>
+<p>Called when the current game-over sequence stops.</p>
+<p>This event is also called if you did not define a game-over sequence.</p>
+<h3 id="gameon_command_pressedcommand"><code>game:on_command_pressed(command)</code></h3>
+<p>Called when the player presses a game command (a keyboard key or a joypad action mapped to a built-in game behavior) while this game is running. You can use this event to override the normal built-in behavior of the game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of the built-in game command that was pressed. Possible commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (boolean)</dt>
+<dd>Indicates whether the event was handled. If you return <code>true</code>, the event won't be propagated to other objects (you are overriding the built-in behavior of pressing this game command).</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This event is not triggered if you already handled its underlying low-level keyboard or joypad event.</p>
+</div>
+<h3 id="gameon_command_releasedcommand"><code>game:on_command_released(command)</code></h3>
+<p>Called when the player released a game command (a keyboard key or a joypad action mapped to a built-in game behavior). while this game is running. You can use this event to override the normal built-in behavior of the game command.</p>
+<dl>
+<dt><code>command</code> (string)</dt>
+<dd>
+<p>Name of the built-in game command that was released. Possible commands are:</p>
+<ul>
+<li><code>"action"</code></li>
+<li><code>"attack"</code></li>
+<li><code>"pause"</code></li>
+<li><code>"item_1"</code></li>
+<li><code>"item_2"</code></li>
+<li><code>"right"</code></li>
+<li><code>"up"</code></li>
+<li><code>"left"</code></li>
+<li><code>"down"</code></li>
+</ul>
+</dd>
+<dt>Return value (boolean)</dt>
+<dd>Indicates whether the event was handled. If you return <code>true</code>, the event won't be propagated to other objects (you are overriding the built-in behavior of releasing this game command).</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This event is not triggered if you already handled its underlying low-level keyboard or joypad event.</p>
+</div>
+<h2 id="events-as-an-input-handler">Events as an Input Handler</h2>
+<p>In addition to its own events a game is also an input handler and receives all of those events.</p>
+<p>The game is checked after <code>sol.main</code> but before the current map.</p>
+<p>See <a href="../controls/inputs/">inputs</a> to see all of these events.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2025 21:03:54 UTC">December 3, 2025</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2006 - 2025 Solarus Labs
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.solarus-games.org" target="_blank" rel="noopener" title="Solarus website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.4c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64h185.3c2.2 20.4 3.3 41.8 3.3 64m28.8-64h123.1c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64m112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6 78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7 10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5 11.6 26 20.9 58.2 27 94.7m-209 0H18.6c30-74.1 93.6-130.9 172-151.6-25.5 34.2-45.3 87.7-55.3 151.6M8.1 192h123.1c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64m186.6 254.6c-11.6-26-20.9-58.2-27-94.6h176.6c-6.1 36.4-15.5 68.6-27 94.6-10.5 23.6-22.2 40.7-33.5 51.5-11.2 10.7-20.5 13.9-27.8 13.9s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6-78.4-20.7-142-77.5-172-151.6zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6 25.5-34.2 45.2-87.7 55.3-151.6h116.7z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://gitlab.com/solarus-games" target="_blank" rel="noopener" title="Source code on GitLab" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="m503.5 204.6-.7-1.8-69.7-181.78c-1.4-3.57-3.9-6.59-7.2-8.64-2.4-1.55-5.1-2.515-8-2.81s-5.7.083-8.4 1.11c-2.7 1.02-5.1 2.66-7.1 4.78-1.9 2.12-3.3 4.67-4.1 7.44l-47 144H160.8l-47.1-144c-.8-2.77-2.2-5.31-4.1-7.43-2-2.12-4.4-3.75-7.1-4.77a18.1 18.1 0 0 0-8.38-1.113 18.4 18.4 0 0 0-8.04 2.793 18.1 18.1 0 0 0-7.16 8.64L9.267 202.8l-.724 1.8a129.57 129.57 0 0 0-3.52 82c7.747 26.9 24.047 50.7 46.447 67.6l.27.2.59.4 105.97 79.5 52.6 39.7 32 24.2c3.7 1.9 8.3 4.3 13 4.3s9.3-2.4 13-4.3l32-24.2 52.6-39.7 106.7-79.9.3-.3c22.4-16.9 38.7-40.6 45.6-67.5 8.6-27 7.4-55.8-2.6-82"/></svg>
+    </a>
+  
+    
+    
+      
+    
+    
+    
+    <a href="https://mastodon.gamedev.place/@solarus" target="_blank" rel="noopener me" title="Mastodon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M433 179.11c0-97.2-63.71-125.7-63.71-125.7-62.52-28.7-228.56-28.4-290.48 0 0 0-63.72 28.5-63.72 125.7 0 115.7-6.6 259.4 105.63 289.1 40.51 10.7 75.32 13 103.33 11.4 50.81-2.8 79.32-18.1 79.32-18.1l-1.7-36.9s-36.31 11.4-77.12 10.1c-40.41-1.4-83-4.4-89.63-54a102.5 102.5 0 0 1-.9-13.9c85.63 20.9 158.65 9.1 178.75 6.7 56.12-6.7 105-41.3 111.23-72.9 9.8-49.8 9-121.5 9-121.5m-75.12 125.2h-46.63v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.33V197c0-58.5-64-56.6-64-6.9v114.2H90.19c0-122.1-5.2-147.9 18.41-175 25.9-28.9 79.82-30.8 103.83 6.1l11.6 19.5 11.6-19.5c24.11-37.1 78.12-34.8 103.83-6.1 23.71 27.3 18.4 53 18.4 175z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://twitter.com/solarusgames" target="_blank" rel="noopener" title="Twitter" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.facebook.com/solarusgames" target="_blank" rel="noopener" title="Facebook" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M80 299.3V512h116V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4.4 37 1.2V7.9C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4v42.1H14v97.8z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.reddit.com/r/solarus" target="_blank" rel="noopener" title="Reddit" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M0 256C0 114.6 114.6 0 256 0s256 114.6 256 256-114.6 256-256 256H37.1c-13.7 0-20.5-16.5-10.9-26.2L75 437C28.7 390.7 0 326.7 0 256m349.6-102.4c23.6 0 42.7-19.1 42.7-42.7s-19.1-42.7-42.7-42.7c-20.6 0-37.8 14.6-41.8 34-34.5 3.7-61.4 33-61.4 68.4v.2c-37.5 1.6-71.8 12.3-99 29.1-10.1-7.8-22.8-12.5-36.5-12.5-33 0-59.8 26.8-59.8 59.8 0 24 14.1 44.6 34.4 54.1 2 69.4 77.6 125.2 170.6 125.2s168.7-55.9 170.6-125.3c20.2-9.6 34.1-30.2 34.1-54 0-33-26.8-59.8-59.8-59.8-13.7 0-26.3 4.6-36.4 12.4-27.4-17-62.1-27.7-100-29.1v-.2c0-25.4 18.9-46.5 43.4-49.9 4.4 18.8 21.3 32.8 41.5 32.8zm-172.5 93.3c16.7 0 29.5 17.6 28.5 39.3s-13.5 29.6-30.3 29.6-31.4-8.8-30.4-30.5S160.3 247 177 247zm190.1 38.3c1 21.7-13.7 30.5-30.4 30.5s-29.3-7.9-30.3-29.6 11.8-39.3 28.5-39.3 31.2 16.6 32.1 38.3zm-48.1 56.7c-10.3 24.6-34.6 41.9-63 41.9s-52.7-17.3-63-41.9c-1.2-2.9.8-6.2 3.9-6.5 18.4-1.9 38.3-2.9 59.1-2.9s40.7 1 59.1 2.9c3.1.3 5.1 3.6 3.9 6.5"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://discord.gg/yYHjJHt" target="_blank" rel="noopener" title="Discord" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M524.531 69.836a1.5 1.5 0 0 0-.764-.7A485 485 0 0 0 404.081 32.03a1.82 1.82 0 0 0-1.923.91 338 338 0 0 0-14.9 30.6 447.9 447.9 0 0 0-134.426 0 310 310 0 0 0-15.135-30.6 1.89 1.89 0 0 0-1.924-.91 483.7 483.7 0 0 0-119.688 37.107 1.7 1.7 0 0 0-.788.676C39.068 183.651 18.186 294.69 28.43 404.354a2.02 2.02 0 0 0 .765 1.375 487.7 487.7 0 0 0 146.825 74.189 1.9 1.9 0 0 0 2.063-.676A348 348 0 0 0 208.12 430.4a1.86 1.86 0 0 0-1.019-2.588 321 321 0 0 1-45.868-21.853 1.885 1.885 0 0 1-.185-3.126 251 251 0 0 0 9.109-7.137 1.82 1.82 0 0 1 1.9-.256c96.229 43.917 200.41 43.917 295.5 0a1.81 1.81 0 0 1 1.924.233 235 235 0 0 0 9.132 7.16 1.884 1.884 0 0 1-.162 3.126 301.4 301.4 0 0 1-45.89 21.83 1.875 1.875 0 0 0-1 2.611 391 391 0 0 0 30.014 48.815 1.86 1.86 0 0 0 2.063.7A486 486 0 0 0 610.7 405.729a1.88 1.88 0 0 0 .765-1.352c12.264-126.783-20.532-236.912-86.934-334.541M222.491 337.58c-28.972 0-52.844-26.587-52.844-59.239s23.409-59.241 52.844-59.241c29.665 0 53.306 26.82 52.843 59.239 0 32.654-23.41 59.241-52.843 59.241m195.38 0c-28.971 0-52.843-26.587-52.843-59.239s23.409-59.241 52.843-59.241c29.667 0 53.307 26.82 52.844 59.239 0 32.654-23.177 59.241-52.844 59.241"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["search.suggest", "search.highlight", "navigation.tabs", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.tabs.sticky", "navigation.instant.progress"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>
